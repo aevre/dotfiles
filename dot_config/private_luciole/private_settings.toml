@@ -1,0 +1,12 @@
+schema_version = 1
+
+[browser]
+background_opacity = 0.71
+chooser_show_preview = true
+preview_width = 240
+show_hidden = true
+show_preview = true
+show_size_caption = true
+sidebar_tree = true
+single_window = true
+view_mode = "grid"

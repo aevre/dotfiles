@@ -1,0 +1,34 @@
+{
+  "npmCommand": [
+    "pnpm"
+  ],
+  "lastChangelogVersion": "1.8.0",
+  "theme": "noctalia",
+  "defaultProvider": "passion",
+  "defaultModel": "gpt-6-sol",
+  "quietStartup": true,
+  "defaultThinkingLevel": "medium",
+  "packages": [
+    "npm:pi-exa",
+    "npm:pi-powerline-footer",
+    "npm:pi-cache-optimizer",
+    "npm:@mrclrchtr/supi-claude-md",
+    "npm:pi-simplify",
+    "npm:@narumitw/pi-plan-mode",
+    "npm:@tintinweb/pi-subagents",
+    "npm:@tintinweb/pi-tasks",
+    "git:github.com/DietrichGebert/ponytail",
+    "npm:@narumitw/pi-tui-kit",
+    "npm:pi-tidy"
+  ],
+  "hideThinkingBlock": false,
+  "extensionChangelogVersions": {
+    "{\"source\":\"npm:pi-powerline-footer\",\"scope\":\"user\"}": "0.22.0",
+    "{\"source\":\"npm:@tintinweb/pi-subagents\",\"scope\":\"user\"}": "0.26.3",
+    "{\"source\":\"npm:@tintinweb/pi-tasks\",\"scope\":\"user\"}": "0.9.1",
+    "{\"source\":\"npm:@narumitw/pi-plan-mode\",\"scope\":\"user\"}": "0.63.3",
+    "{\"source\":\"npm:pi-cache-optimizer\",\"scope\":\"user\"}": "2.10.9",
+    "{\"source\":\"npm:@mrclrchtr/supi-claude-md\",\"scope\":\"user\"}": "12.0.0",
+    "{\"source\":\"npm:pi-tidy\",\"scope\":\"user\"}": "0.12.0"
+  }
+}
