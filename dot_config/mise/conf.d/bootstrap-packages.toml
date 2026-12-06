@@ -1,0 +1,15 @@
+# Arch Linux base and repository bootstrap packages.
+[bootstrap.packages]
+"pacman:age" = "latest"
+"pacman:archlinuxcn-keyring" = "latest"
+"pacman:flatpak" = "latest"
+"pacman:github-cli" = "latest"
+# "pacman:paru" = "latest"
+
+# Installed system-scope Flathub applications.
+"flatpak:com.qq.QQ" = "latest"
+"flatpak:com.tencent.WeChat" = "latest"
+"flatpak:com.valvesoftware.Steam" = "latest"
+
+# Add AUR packages here after paru is installed.
+# "aur:<package-name>" = "latest"
