@@ -2,10 +2,10 @@
   "npmCommand": [
     "pnpm"
   ],
-  "lastChangelogVersion": "1.8.0",
+  "lastChangelogVersion": "1.10.0",
   "theme": "noctalia",
   "defaultProvider": "passion",
-  "defaultModel": "gpt-6-sol",
+  "defaultModel": "gpt-6.2-sol",
   "quietStartup": true,
   "defaultThinkingLevel": "medium",
   "packages": [
@@ -26,9 +26,10 @@
     "{\"source\":\"npm:pi-powerline-footer\",\"scope\":\"user\"}": "0.22.0",
     "{\"source\":\"npm:@tintinweb/pi-subagents\",\"scope\":\"user\"}": "0.26.3",
     "{\"source\":\"npm:@tintinweb/pi-tasks\",\"scope\":\"user\"}": "0.9.1",
-    "{\"source\":\"npm:@narumitw/pi-plan-mode\",\"scope\":\"user\"}": "0.63.3",
-    "{\"source\":\"npm:pi-cache-optimizer\",\"scope\":\"user\"}": "2.10.9",
+    "{\"source\":\"npm:@narumitw/pi-plan-mode\",\"scope\":\"user\"}": "0.65.0",
+    "{\"source\":\"npm:pi-cache-optimizer\",\"scope\":\"user\"}": "2.10.12",
     "{\"source\":\"npm:@mrclrchtr/supi-claude-md\",\"scope\":\"user\"}": "12.0.0",
-    "{\"source\":\"npm:pi-tidy\",\"scope\":\"user\"}": "0.12.0"
-  }
+    "{\"source\":\"npm:pi-tidy\",\"scope\":\"user\"}": "0.14.0"
+  },
+  "radiusIntroShown": true
 }
