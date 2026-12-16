@@ -25,3 +25,11 @@ if (($+commands[mise])); then
   eval "$(mise activate zsh)"
   eval "$(mise completion zsh)"
 fi
+
+if (($+commands[jj])); then
+  eval "$(jj util completion zsh)"
+fi
+
+if (($+commands[carapace])); then
+  source <(carapace _carapace zsh)
+fi
