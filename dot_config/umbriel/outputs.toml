@@ -9,19 +9,22 @@ transform = "normal"
 tearing = false
 direct_scanout = true
 bit_depth = 10
-hdr = "on"
+hdr = "off"
 sdr_white = 203
 workspaces = "dynamic"
 min_workspaces = 1
 cyclic_workspaces = false
 workspace_axis = "vertical"
+color_profile = "edid"
+sdr_gamut = "srgb"
+sdr_transfer = "gamma22"
 
-[output."HIV QHD 0x00000160"]
-mode = "2560x1600@60.000"
+[output."Invalid Vendor Codename - RTK Monitor 0x01010101"]
+mode = "2560x1600@165.000"
 scale = 1.50
 vrr = "fullscreen"
 enabled = true
-transform = "normal"
+transform = "180"
 focus_at_startup = false
 tearing = false
 direct_scanout = true
@@ -32,6 +35,9 @@ workspaces = "dynamic"
 min_workspaces = 1
 cyclic_workspaces = false
 workspace_axis = "vertical"
+color_profile = "edid"
+sdr_gamut = "srgb"
+sdr_transfer = "gamma22"
 
 # screen_effect = "off"
 

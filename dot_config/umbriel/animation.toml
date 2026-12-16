@@ -61,10 +61,9 @@ dim = 0.3
 enabled = true
 curve = "spring:1,1000"
 
-[animation.dim_unfocused]
-enabled = true
-curve = "spring:1,1000"
-dim = 0.15
+# [animation.dim_unfocused]
+# enabled = true
+# dim = 0.3
 
 [animation.layers]
 enabled = true

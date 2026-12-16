@@ -12,13 +12,13 @@ blur_optimized = false
 match.layout = "stacking"
 title_bar = "forced"
 
-# [[window_rule]]
-# match.is_focused = false
-# opacity = 0.9
-#
-# [[window_rule]]
-# match.is_focused = true
-# opacity = 1.0
+[[window_rule]]
+match.is_focused = false
+opacity = 0.9
+
+[[window_rule]]
+match.is_focused = true
+opacity = 1.0
 
 
 # ============================================================
@@ -310,7 +310,7 @@ match.at_startup = true
 default_maximize = false
 default_scrolling_extent = 0.66667
 blur_optimized = false
-default_output = "ASEM S.p.A. 135TYPE-C demoset-1"
+default_output = "Invalid Vendor Codename - RTK Monitor 0x01010101"
 default_workspace = 1
 default_scrolling_column = "qqmusic"
 default_scrolling_column_order = 3
@@ -351,15 +351,28 @@ blur_optimized = false
 [[window_rule]]
 match.app_id = "^com\\.follow\\.clash$"
 match.title = "^FlClash$"
+# match.at_startup = true
+default_maximize = false
+opacity = 0.8
+default_scrolling_extent = 0.33333
+blur_optimized = false
+default_output = "Invalid Vendor Codename - RTK Monitor 0x01010101"
+default_workspace = 1
+default_scrolling_column = "flclash"
+default_scrolling_column_order = 1
+
+[[window_rule]]
+match.app_id = "^Throne$"
+match.title = "^Throne$"
 match.at_startup = true
 default_maximize = false
 opacity = 0.8
 default_scrolling_extent = 0.33333
 blur_optimized = false
-default_output = "ASEM S.p.A. 135TYPE-C demoset-1"
+default_output = "Invalid Vendor Codename - RTK Monitor 0x01010101"
 default_workspace = 1
-default_scrolling_column = "flclash"
-default_scrolling_column_order = 1
+default_scrolling_column = "throne"
+default_scrolling_column_order = 2
 
 [[window_rule]]
 match.app_id = "^dev\\.lemmy\\.swash$"
