@@ -394,7 +394,7 @@ def build_theme(inputs, mode="dark"):
     green_dim = ensure_contrast(blend(green, bg, 0.72), [bg, bg_dim], 3.3,
                                 is_dark)
 
-    # 6. Stable Git & Diagnostic semantics (avoid collision when primary is red/green)
+    # 6. Stable Git & Diagnostic semantics (info follows primary; git.change avoids red/green collision)
     err_seed = inputs.get("error") or hsl_to_hex(
         [356.0, 82.0, 68.0 if is_dark else 42.0])
     # Keep error clearly in red/coral family
@@ -404,18 +404,17 @@ def build_theme(inputs, mode="dark"):
     diag_error = ensure_contrast(err_seed, ref_bgs, 4.6, is_dark)
     diag_warn = yellow
     diag_hint = teal
-
-    # If primary is close to red or green/teal, steer info/change to blue so diff/diag stay distinct
-    p_dist_red = min(abs(hue_diff(p_h, 0.0)), abs(hue_diff(p_h, 350.0)))
-    p_dist_green = abs(hue_diff(p_h, 140.0))
-    if p_s >= 18.0 and p_dist_red > 28.0 and p_dist_green > 28.0:
-        diag_info = primary_fg
-    else:
-        diag_info = blue
+    diag_info = primary_fg
 
     git_add = green
     git_delete = diag_error
-    git_change = diag_info
+    # If primary is close to red or green/teal, steer git.change to blue so add/change/delete stay distinct
+    p_dist_red = min(abs(hue_diff(p_h, 0.0)), abs(hue_diff(p_h, 350.0)))
+    p_dist_green = abs(hue_diff(p_h, 140.0))
+    if p_s >= 18.0 and p_dist_red > 28.0 and p_dist_green > 28.0:
+        git_change = primary_fg
+    else:
+        git_change = blue
 
     # 7. Interactive states: CursorLine, Visual Selection, Search, Diff
     cl_tint = inputs.get("primary_container") or primary_fg
