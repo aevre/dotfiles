@@ -228,20 +228,39 @@ def build_theme(inputs, mode="dark"):
         neutral_s = max(3.0, p_s * 0.5)
 
     # 1. Surface hierarchy (prefer Noctalia roles, fallback to primary-derived neutrals)
+    # Dark backgrounds get a gentle tint toward primary;
+    # keep dark surfaces close enough to Kitty's terminal_background so transparent overlays don't look heavy.
     term_bg = inputs.get("terminal_background")
-    bg_seed = inputs.get("surface") or hsl_to_hex(
-        [p_h, neutral_s, 11.0 if is_dark else 96.5])
+    dark_tint = inputs.get("primary_container") or p_raw
+    if inputs.get("surface"):
+        bg_seed = blend(p_raw, inputs["surface"], 0.05) if is_dark else inputs["surface"]
+    else:
+        bg_seed = hsl_to_hex([p_h, min(26.0, max(12.0, p_s * 0.30)) if is_dark else neutral_s, 11.0 if is_dark else 96.5])
+    if is_dark and inputs.get("surface"):
+        # Keep the primary hue tint while clamping lightness near surface so dark bg isn't lifted too far
+        sh, ss, sl = hex_to_hsl(bg_seed)
+        _, _, surf_l = hex_to_hsl(inputs["surface"])
+        bg_seed = hsl_to_hex([sh, ss, min(sl, surf_l + 2.2)])
     bg = avoid_exact_bg_match(bg_seed, term_bg, is_dark)
-    bg_deep = (inputs.get("surface_container_lowest")
-               or inputs.get("surface_dim")
-               or hsl_to_hex([p_h, neutral_s, 8.5 if is_dark else 90.0]))
-    bg_dim = (inputs.get("surface_container")
-              or inputs.get("surface_container_low")
-              or hsl_to_hex([p_h, neutral_s, 15.0 if is_dark else 92.5]))
-    bg_highlight = (inputs.get("surface_container_high")
-                    or inputs.get("surface_container_highest")
-                    or hsl_to_hex([p_h, neutral_s, 20.5 if is_dark else 88.0]))
-    float_bg = inputs.get("surface_container_low") or bg_dim
+
+    bg_deep_raw = (inputs.get("surface_container_lowest")
+                   or inputs.get("surface_dim")
+                   or hsl_to_hex([p_h, min(22.0, neutral_s + 4.0) if is_dark else neutral_s, 8.5 if is_dark else 90.0]))
+    bg_dim_raw = (inputs.get("surface_container")
+                  or inputs.get("surface_container_low")
+                  or hsl_to_hex([p_h, min(24.0, neutral_s + 6.0) if is_dark else neutral_s, 15.0 if is_dark else 92.5]))
+    bg_hl_raw = (inputs.get("surface_container_high")
+                 or inputs.get("surface_container_highest")
+                 or hsl_to_hex([p_h, min(26.0, neutral_s + 8.0) if is_dark else neutral_s, 20.5 if is_dark else 88.0]))
+    float_bg_raw = inputs.get("surface_container_low") or bg_dim_raw
+
+    if is_dark:
+        bg_deep = blend(dark_tint, bg_deep_raw, 0.05)
+        bg_dim = blend(dark_tint, bg_dim_raw, 0.08)
+        bg_highlight = blend(dark_tint, bg_hl_raw, 0.10)
+        float_bg = blend(dark_tint, float_bg_raw, 0.07)
+    else:
+        bg_deep, bg_dim, bg_highlight, float_bg = bg_deep_raw, bg_dim_raw, bg_hl_raw, float_bg_raw
 
     # Keep background hierarchy distinct if fallback/input roles collapse
     if contrast_ratio(bg, bg_dim) < 1.06:
@@ -417,31 +436,51 @@ def build_theme(inputs, mode="dark"):
         git_change = blue
 
     # 7. Interactive states: CursorLine, Visual Selection, Search, Diff
-    cl_tint = inputs.get("primary_container") or primary_fg
-    cursor_line = blend(cl_tint, bg, 0.09 if is_dark else 0.07)
-    # Also ensure fg remains >= 7.0 on cursor_line
+    # Anchor overlays on term_bg (what shows behind transparent Normal) so CursorLine stays subtle
+    # while staying clearly separated from opaque bg as well.
+    cl_tint = primary_fg if is_dark else (inputs.get("primary_container") or primary_fg)
+    cl_base = term_bg if is_dark else bg
+    cursor_line = blend(cl_tint, cl_base, 0.06 if is_dark else 0.07)
+    if is_dark:
+        if contrast_ratio(cursor_line, term_bg) < 1.09 or contrast_ratio(cursor_line, bg) < 1.06:
+            cursor_line = blend(primary_fg, bg, 0.07)
+    elif contrast_ratio(cursor_line, bg) < 1.07:
+        cursor_line = blend(primary_fg, bg, 0.07)
     cursor_line = ensure_bg_contrast(cursor_line,
                                      [fg, blue, green, yellow, purple], 4.5,
                                      is_dark)
 
-    sel_seed = inputs.get("primary_container") or blend(
-        p_raw, bg, 0.28 if is_dark else 0.24)
-    selection = blend(sel_seed, bg,
-                      0.65 if inputs.get("primary_container") else 1.0)
-    if contrast_ratio(selection, bg) < 1.25:
-        selection = blend(primary_fg, bg, 0.24 if is_dark else 0.20)
-    selection = ensure_bg_contrast(selection,
-                                   [fg, blue, green, yellow, purple, red], 4.5,
-                                   is_dark)
+    if is_dark:
+        sel_tint = inputs.get("primary_container") or p_raw
+        selection = blend(sel_tint, term_bg, 0.30 if inputs.get("primary_container") else 0.20)
+        if contrast_ratio(selection, term_bg) < 1.24:
+            selection = blend(primary_fg, term_bg, 0.20)
+        selection = ensure_bg_contrast(selection,
+                                       [fg, blue, green, yellow, purple, red],
+                                       4.5, is_dark)
+    else:
+        # In light mode (especially transparent over Kitty), primary_container blends away;
+        # use primary_fg at ~0.26 alpha for a clear selection band while keeping text >= 4.5:1
+        # and syntax accents >= 3.2:1.
+        selection = blend(primary_fg, bg, 0.26)
+        if contrast_ratio(selection, bg) < 1.32:
+            selection = blend(primary_fg, bg, 0.32)
+        selection = ensure_bg_contrast(selection, [fg], 6.0, is_dark)
+        selection = ensure_bg_contrast(selection,
+                                       [blue, green, yellow, purple, red],
+                                       3.2, is_dark)
     on_selection = ensure_contrast(fg, [selection], 5.5, is_dark)
 
-    # Normal search uses tertiary_container (distinct hue from primary selection)
-    search_seed = inputs.get("tertiary_container") or blend(
-        tertiary, bg, 0.34 if is_dark else 0.26)
-    bg_search = blend(search_seed, bg,
-                      0.78 if inputs.get("tertiary_container") else 1.0)
-    if contrast_ratio(bg_search, selection) < 1.12:
-        bg_search = blend(tertiary, bg, 0.38 if is_dark else 0.30)
+    # Normal search uses tertiary_container/tertiary (distinct hue from primary selection)
+    if is_dark:
+        search_tint = inputs.get("tertiary_container") or tertiary
+        bg_search = blend(search_tint, term_bg, 0.36 if inputs.get("tertiary_container") else 0.22)
+        if contrast_ratio(bg_search, term_bg) < 1.32 or contrast_ratio(bg_search, selection) < 1.10:
+            bg_search = blend(tertiary, term_bg, 0.24)
+    else:
+        bg_search = blend(tertiary, bg, 0.28)
+        if contrast_ratio(bg_search, selection) < 1.10:
+            bg_search = blend(tertiary, bg, 0.34)
     bg_search = ensure_bg_contrast(bg_search, [fg], 4.8, is_dark)
     on_search = ensure_contrast(fg, [bg_search], 5.2, is_dark)
 
@@ -449,23 +488,25 @@ def build_theme(inputs, mode="dark"):
     bg_inc_search = p_raw
     on_inc_search = on_primary
 
-    # 8. Diagnostic & Diff translucent backgrounds (verify fg & syntax legibility)
-    bg_error = ensure_bg_contrast(blend(diag_error, bg, 0.16),
+    # 8. Diagnostic & Diff translucent backgrounds (lighter alpha so transparent overlays stay airy)
+    diag_alpha = 0.11 if is_dark else 0.12
+    bg_error = ensure_bg_contrast(blend(diag_error, term_bg, diag_alpha),
                                   [diag_error, fg], 4.5, is_dark)
-    bg_warn = ensure_bg_contrast(blend(diag_warn, bg, 0.16), [diag_warn, fg],
-                                 4.5, is_dark)
-    bg_info = ensure_bg_contrast(blend(diag_info, bg, 0.16), [diag_info, fg],
-                                 4.5, is_dark)
-    bg_hint = ensure_bg_contrast(blend(diag_hint, bg, 0.16), [diag_hint, fg],
-                                 4.5, is_dark)
+    bg_warn = ensure_bg_contrast(blend(diag_warn, term_bg, diag_alpha),
+                                 [diag_warn, fg], 4.5, is_dark)
+    bg_info = ensure_bg_contrast(blend(diag_info, term_bg, diag_alpha),
+                                 [diag_info, fg], 4.5, is_dark)
+    bg_hint = ensure_bg_contrast(blend(diag_hint, term_bg, diag_alpha),
+                                 [diag_hint, fg], 4.5, is_dark)
 
-    diff_add = ensure_bg_contrast(blend(git_add, bg, 0.17),
+    diff_alpha = 0.11 if is_dark else 0.13
+    diff_add = ensure_bg_contrast(blend(git_add, term_bg, diff_alpha),
                                   [fg, blue, yellow, purple], 4.5, is_dark)
-    diff_change = ensure_bg_contrast(blend(git_change, bg, 0.16),
+    diff_change = ensure_bg_contrast(blend(git_change, term_bg, diff_alpha),
                                      [fg, blue, green, yellow], 4.5, is_dark)
-    diff_delete = ensure_bg_contrast(blend(git_delete, bg, 0.17),
+    diff_delete = ensure_bg_contrast(blend(git_delete, term_bg, diff_alpha),
                                      [fg, red, yellow], 4.5, is_dark)
-    diff_text = ensure_bg_contrast(blend(git_change, bg, 0.30),
+    diff_text = ensure_bg_contrast(blend(git_change, term_bg, 0.20 if is_dark else 0.22),
                                    [fg, blue, green, yellow], 4.5, is_dark)
 
     # 9. Mode / badge contrast foregrounds
