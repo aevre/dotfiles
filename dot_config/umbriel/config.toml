@@ -24,7 +24,7 @@ autostart = [
   "wl-paste --watch cliphist store",
   "vicinae server",
   "wl-clip-persist --clipboard regular",
-  "throne",
+  "flclash",
   "qqmusic",
 ]
 

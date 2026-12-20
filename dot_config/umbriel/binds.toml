@@ -28,6 +28,7 @@
 # ===== 概览 / 速查表 =====
 "Mod+O" = "overview-toggle"
 "Mod+Shift+Slash" = "cheatsheet-toggle"
+"Mod+Shift+O" = "overview-toggle spread"
 
 # ===== 窗口焦点 =====
 "Mod+Left" = "window-focus-or-output-left"
