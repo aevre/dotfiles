@@ -3,11 +3,15 @@ schema_version = 1
 [browser]
 background_opacity = 0.71
 chooser_show_preview = true
+directories_first = true
+group_by = "none"
+hidden_last = false
 preview_width = 240
 show_hidden = true
 show_preview = true
 show_sidebar = true
 show_size_caption = true
 sidebar_tree = true
-single_window = true
+sort_by = "name"
+sort_descending = false
 view_mode = "grid"
