@@ -7,9 +7,11 @@
 # "pacman:paru" = "latest"
 
 # Installed system-scope Flathub applications.
-"flatpak:com.qq.QQ" = "latest"
+"flatpak:com.google.Chrome" = "latest"
 "flatpak:com.tencent.WeChat" = "latest"
 "flatpak:com.valvesoftware.Steam" = "latest"
+"flatpak:com.vysp3r.ProtonPlus" = "latest"
+"flatpak:net.lutris.Lutris" = "latest"
 
 # Add AUR packages here after paru is installed.
 # "aur:<package-name>" = "latest"

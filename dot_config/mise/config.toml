@@ -7,5 +7,6 @@ description = "Install pacman packages, then Flatpak apps"
 run = [
   "mise bootstrap packages apply --manager pacman --yes",
   "flatpak remote-add --system --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo",
+  "sudo flatpak config --set extra-languages zh_CN",
   "mise bootstrap packages apply --manager flatpak --yes",
 ]
