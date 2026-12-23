@@ -156,8 +156,8 @@ default_floating = true
 [[window_rule]]
 match.app_id = "^org\\.localsend\\.localsend_app$"
 match.title = "^LocalSend$"
-default_floating = false
-default_floating_size = { width = 0.3, height = 1 }
+default_floating = true
+default_floating_size = { width = 0.25, height = 0.75 }
 
 
 # ============================================================
