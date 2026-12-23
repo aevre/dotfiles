@@ -2,7 +2,7 @@
   "npmCommand": [
     "pnpm"
   ],
-  "lastChangelogVersion": "1.10.0",
+  "lastChangelogVersion": "1.11.0",
   "theme": "noctalia",
   "defaultProvider": "passion",
   "defaultModel": "gpt-6.2-sol",
