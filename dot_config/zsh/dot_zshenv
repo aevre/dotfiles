@@ -1,2 +1,3 @@
 export XDG_CONFIG_HOME="${XDG_CONFIG_HOME:-$HOME/.config}"
+export PI_CODING_AGENT_DIR="$XDG_CONFIG_HOME/pi"
 [[ -r "$XDG_CONFIG_HOME/shell/secrets.sh" ]] && source "$XDG_CONFIG_HOME/shell/secrets.sh"
