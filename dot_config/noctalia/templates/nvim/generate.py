@@ -438,37 +438,22 @@ def build_theme(inputs, mode="dark"):
     # 7. Interactive states: CursorLine, Visual Selection, Search, Diff
     # Anchor overlays on term_bg (what shows behind transparent Normal) so CursorLine stays subtle
     # while staying clearly separated from opaque bg as well.
-    cl_tint = primary_fg if is_dark else (inputs.get("primary_container") or primary_fg)
-    cl_base = term_bg if is_dark else bg
-    cursor_line = blend(cl_tint, cl_base, 0.06 if is_dark else 0.07)
+    cursor_line = blend(primary_fg, term_bg, 0.06 if is_dark else 0.09)
     if is_dark:
         if contrast_ratio(cursor_line, term_bg) < 1.09 or contrast_ratio(cursor_line, bg) < 1.06:
             cursor_line = blend(primary_fg, bg, 0.07)
-    elif contrast_ratio(cursor_line, bg) < 1.07:
-        cursor_line = blend(primary_fg, bg, 0.07)
     cursor_line = ensure_bg_contrast(cursor_line,
                                      [fg, blue, green, yellow, purple], 4.5,
                                      is_dark)
 
-    if is_dark:
-        sel_tint = inputs.get("primary_container") or p_raw
-        selection = blend(sel_tint, term_bg, 0.30 if inputs.get("primary_container") else 0.20)
-        if contrast_ratio(selection, term_bg) < 1.24:
-            selection = blend(primary_fg, term_bg, 0.20)
-        selection = ensure_bg_contrast(selection,
-                                       [fg, blue, green, yellow, purple, red],
-                                       4.5, is_dark)
-    else:
-        # In light mode (especially transparent over Kitty), primary_container blends away;
-        # use primary_fg at ~0.26 alpha for a clear selection band while keeping text >= 4.5:1
-        # and syntax accents >= 3.2:1.
-        selection = blend(primary_fg, bg, 0.26)
-        if contrast_ratio(selection, bg) < 1.32:
-            selection = blend(primary_fg, bg, 0.32)
-        selection = ensure_bg_contrast(selection, [fg], 6.0, is_dark)
-        selection = ensure_bg_contrast(selection,
-                                       [blue, green, yellow, purple, red],
-                                       3.2, is_dark)
+    # Keep the fill visible without sacrificing body and completion text contrast.
+    selection = blend(primary_fg, term_bg, 0.30)
+    selection = ensure_bg_contrast(selection,
+                                   [fg, fg_muted, primary_fg, primary_bright],
+                                   4.5, is_dark)
+    selection = ensure_bg_contrast(selection,
+                                   [blue, green, yellow, purple, red],
+                                   3.2, is_dark)
     on_selection = ensure_contrast(fg, [selection], 5.5, is_dark)
 
     # Normal search uses tertiary_container/tertiary (distinct hue from primary selection)
